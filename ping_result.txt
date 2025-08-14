@@ -1,0 +1,5 @@
+
+VikramSwitch#terminal length 0
+VikramSwitch#ping 8.8.8.8
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 8.8.8.8, timeout is 2 seconds:

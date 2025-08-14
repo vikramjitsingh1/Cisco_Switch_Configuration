@@ -1,0 +1,541 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2025.06.27 17:40:32 =~=~=~=~=~=~=~=~=~=~=~=
+
+
+User Access Verification
+
+Username: show vlan breif               vikramjit
+Password: 
+VikramSwitch#show vlan f brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    
+10   IT                               active    Gi1/0/1, Gi1/0/2, Gi1/0/3
+                                                Gi1/0/4, Gi1/0/5, Gi1/0/26
+                                                Gi1/0/27, Gi1/0/28
+20   HR                               active    Gi1/0/6, Gi1/0/7, Gi1/0/8
+                                                Gi1/0/9, Gi1/0/10
+30   Electrical                       active    Gi1/0/11, Gi1/0/12, Gi1/0/13
+                                                Gi1/0/14, Gi1/0/15
+40   Finance                          active    Gi1/0/16, Gi1/0/17, Gi1/0/18
+                                                Gi1/0/19, Gi1/0/20
+50   Telecom                          active    Gi1/0/21, Gi1/0/22, Gi1/0/23
+                                                Gi1/0/24, Gi1/0/25
+1002 fddi-default                     act/unsup 
+1003 token-ring-default               act/unsup 
+1004 fddinet-default                  act/unsup 
+1005 trnet-default                    act/unsup 
+VikramSwitch#show ip interface breif 
+Jan  1 06:02:07.252: DHCPD: checking for expired leases.      vlan brief 
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    
+10   IT                               active    Gi1/0/1, Gi1/0/2, Gi1/0/3
+                                                Gi1/0/4, Gi1/0/5, Gi1/0/26
+                                                Gi1/0/27, Gi1/0/28
+20   HR                               active    Gi1/0/6, Gi1/0/7, Gi1/0/8
+                                                Gi1/0/9, Gi1/0/10
+30   Electrical                       active    Gi1/0/11, Gi1/0/12, Gi1/0/13
+                                                Gi1/0/14, Gi1/0/15
+40   Finance                          active    Gi1/0/16, Gi1/0/17, Gi1/0/18
+                                                Gi1/0/19, Gi1/0/20
+50   Telecom                          active    Gi1/0/21, Gi1/0/22, Gi1/0/23
+                                                Gi1/0/24, Gi1/0/25
+1002 fddi-default                     act/unsup 
+1003 token-ring-default               act/unsup 
+1004 fddinet-default                  act/unsup 
+1005 trnet-default                    act/unsup 
+VikramSwitch#show ip ssh
+SSH Enabled - version 2.0
+Authentication timeout: 120 secs; Authentication retries: 3
+Minimum expected Diffie Hellman key size : 1024 bits
+IOS Keys in SECSH format(ssh-rsa, base64 encoded):
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQC6Ob0OCBcT4Hx4qmndDxmflO7jJm2BY2AStpUknEna
+Op3Xm2sETeqfLRuj2WJdVL00bAI/LBE4hVSEaAfm1HjsjzRVyBpfzdNh5LOnNyyizE2lIqnx5ix7C9+z
+5gw6d5S7ECW2hA6q38BgX+ZevCKP0daIsucVM+NQLDb0nfO4gQ==                            
+VikramSwitch#show running-config | include access-group
+ ip access-group BLOCK-HR in
+VikramSwitch#show access-lists
+Standard IP access list BLOCK_HR
+    10 deny   192.168.20.0, wildcard bits 0.0.0.255
+    20 permit any
+VikramSwitch#sj how running-config | include access
+Jan  1 06:04:06.794: DHCPD: checking for stale address conflicts.
+Jan  1 06:04:07.255: DHCPD: checking for expired leases.-group
+ ip access-group BLOCK-HR in
+VikramSwitch#show ip dhcp snooping
+Switch DHCP snooping is enabled
+DHCP snooping is configured on following VLANs:
+10,20,30
+DHCP snooping is operational on following VLANs:
+10,20,30
+DHCP snooping is configured on the following L3 Interfaces:
+
+Insertion of option 82 is enabled
+   circuit-id default format: vlan-mod-port
+   remote-id: 046c.9d17.5800 (MAC)
+Option 82 on untrusted port is not allowed
+Verification of hwaddr field is enabled
+Verification of giaddr field is enabled
+DHCP snooping trust/rate is configured on the following Interfaces:
+
+Interface                  Trusted    Allow option    Rate limit (pps)
+-----------------------    -------    ------------    ----------------   
+GigabitEthernet1/0/24      yes        yes             unlimited
+  Custom circuit-ids:
+VikramSwitch#show startup-config
+Using 4773 out of 524288 bytes
+!
+! Last configuration change at 04:59:22 UTC Sat Jan 1 2000 by cisco
+! NVRAM config last updated at 05:07:30 UTC Sat Jan 1 2000 by cisco
+!
+version 15.0
+no service pad
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname VikramSwitch
+!
+boot-start-marker
+boot-end-marker
+!
+enable secret 5 $1$D4gc$WnmglAdERgGmQs/XsXEbd.
+!
+username cisco privilege 15 password 0 cisco
+username admin privilege 15 password 0 Pgcil@!23
+username vikramjit privilege 15 secret 5 $1$lLYm$SPmMIrG9sFVdQ6RWp0ggr0
+no aaa new-model
+switch 1 provision ws-c2960x-24ts-l
+ --More--         ip routing
+ --More--         ip dhcp excluded-address 192.168.10.1 192.168.10.10
+ --More--         !
+ --More--         ip dhcp pool VLAN10_POOL
+ --More--          network 192.168.10.0 255.255.255.0
+ --More--          default-router 192.168.10.1 
+ --More--          dns-server 8.8.8.8 
+ --More--         !
+ --More--         !
+ --More--         ip dhcp snooping vlan 10,20,30
+ --More--         ip dhcp snooping
+ --More--         ip domain-name mynetwork.local
+ --More--         !
+ --More--         !
+ --More--         crypto pki trustpoint TP-self-signed-2635552768
+ --More--          enrollment selfsigned
+ --More--          subject-name cn=IOS-Self-Signed-Certificate-2635552768
+ --More--          revocation-check none
+ --More--          rsakeypair TP-self-signed-2635552768
+ --More--         !
+ --More--         !
+ --More--         crypto pki certificate chain TP-self-signed-2635552768
+ --More--          certificate self-signed 01 nvram:IOS-Self-Sig#2.cer
+ --More--         spanning-tree mode pvst
+ --More--         spanning-tree extend system-id
+ --More--         !
+ --More--         !
+ --More--         !
+ --More--         !
+ --More--         !
+ --More--         !
+ --More--         vlan internal allocation policy ascending
+ --More--         !
+ --More--         ip ssh version 2
+ --More--         !
+ --More--         !
+ --More--         !
+ --More--         !
+ --More--         !
+ --More--         interface FastEthernet0
+ --More--          no ip address
+ --More--          no ip route-cache
+ --More--         !
+ --More--         interface GigabitEthernet1/0/1
+ --More--          switchport access vlan 10
+ --More--          switchport mode access
+ --More--          switchport port-security
+ --More--          switchport port-security violation restrict
+ --More--          switchport port-security mac-address sticky
+ --More--          switchport port-security mac-address sticky 80e8.2c6f.0ebd
+ --More--         !
+ --More--         interface GigabitEthernet1/0/2
+ --More--          switchport access vlan 10
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/3
+ --More--          switchport access vlan 10
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/4
+ --More--          switchport access vlan 10
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/5
+ --More--          switchport access vlan 10
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/6
+ --More--          switchport access vlan 20
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/7
+ --More--          switchport access vlan 20
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/8
+ --More--          switchport access vlan 20
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/9
+ --More--          switchport access vlan 20
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/10
+ --More--          switchport access vlan 20
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/11
+ --More--          switchport access vlan 30
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/12
+ --More--          switchport access vlan 30
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/13
+ --More--          switchport access vlan 30
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/14
+ --More--          switchport access vlan 30
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/15
+ --More--          switchport access vlan 30
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/16
+ --More--          switchport access vlan 40
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/17
+ --More--          switchport access vlan 40
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/18
+ --More--          switchport access vlan 40
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/19
+ --More--          switchport access vlan 40
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/20
+ --More--          switchport access vlan 40
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/21
+ --More--          switchport access vlan 50
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/22
+ --More--          switchport access vlan 50
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/23
+ --More--          switchport access vlan 50
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/24
+ --More--          switchport access vlan 50
+ --More--          switchport mode access
+ --More--          ip dhcp snooping trust
+ --More--         !
+ --More--         interface GigabitEthernet1/0/25
+ --More--          switchport access vlan 50
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/26
+ --More--          description BACKUP
+ --More--          switchport access vlan 10
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/27
+ --More--          description BACKUP
+ --More--          switchport access vlan 10
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface GigabitEthernet1/0/28
+ --More--          description BACKUP
+ --More--          switchport access vlan 10
+ --More--          switchport mode access
+ --More--         !
+ --More--         interface Vlan1
+ --More--          ip address 192.168.1.1 255.255.255.0
+ --More--         !
+ --More--         interface Vlan10
+ --More--          ip address 192.168.10.1 255.255.255.0
+ --More--          ip access-group BLOCK-HR in
+ --More--          ip helper-address 10.112.11.1
+ --More--         !
+ --More--         interface Vlan20
+ --More--          ip address 192.168.20.1 255.255.255.0
+ --More--         !
+ --More--         interface Vlan30
+ --More--          ip address 192.168.30.1 255.255.255.0
+ --More--         !
+ --More--         interface Vlan40
+ --More--          ip address 192.168.40.1 255.255.255.0
+ --More--         !
+ --More--         interface Vlan50
+ --More--          ip address 192.168.50.1 255.255.255.0
+ --More--         !
+ --More--         ip default-gateway 192.168.1.1
+ --More--         ip http server
+ --More--         ip http secure-server
+ --More--         !
+ --More--         !
+ --More--         ip access-list standard BLOCK_HR
+ --More--          deny   192.168.20.0 0.0.0.255
+ --More--          permit any
+ --More--         !
+ --More--         snmp-server group PGCIL v3 auth write PGCIL 
+ --More--         snmp-server group POWERGRID v3 auth 
+ --More--         !
+ --More--         !
+ --More--         line con 0
+ --More--          login local
+ --More--         line vty 0 4
+ --More--          login local
+ --More--          transport input ssh
+ --More--         line vty 5 15
+ --More--          login local
+ --More--          transport input telnet ssh
+ --More--         !
+ --More--         end
+ --More--         
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#
+VikramSwitch#exiy t
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+VikramSwitch con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+
+
+
+
+
+
+
+
+
+
+
+User Access Verification
+
+Username: 
+Jan  1 06:06:07.257: DHCPD: checking for expired leases.exit
+Password: 
